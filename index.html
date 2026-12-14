@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Space News | منصة أخبار الفضاء والاتصالات الليزرية</title>
+<style>
+  :root {
+    --primary: #133B3A;
+    --secondary: #1B365D;
+    --accent: #B88B4A;
+    --bg: #FAF8F3;
+    --card: #FFFFFF;
+    --soft: #EFF4F2;
+    --text: #1A2426;
+    --border: #D5CEC2;
+  }
+  * { box-sizing: border-box; transition: all 0.25s ease; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #133B3A 0%, #1B365D 100%);
+    color: #FFFFFF;
+    padding: 16px 24px;
+    border-bottom: 4px solid var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .lang-switch { display: flex; gap: 8px; }
+  .lang-btn {
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    border: 1.5px solid var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #1A1A1A;
+  }
+  .hero {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 32px 26px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--primary);
+    border: 1px solid var(--accent);
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    color: var(--primary);
+    font-size: 1.85rem;
+    margin: 8px 0 12px 0;
+  }
+  .hero p {
+    max-width: 820px;
+    margin: 0 auto 18px auto;
+    font-size: 1.05rem;
+    color: #3D4849;
+  }
+  .editor-pill {
+    display: inline-block;
+    background: #FAF8F3;
+    border: 1.5px solid var(--accent);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.92rem;
+    color: var(--primary);
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+    padding: 0 16px;
+  }
+  .sec-title {
+    color: var(--primary);
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  }
+  .project-card.featured {
+    border-top: 6px solid #5C1A24;
+  }
+  .project-card.upcoming {
+    border-top: 6px solid var(--secondary);
+    opacity: 0.92;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  .tag-live { background: #E6F4EA; color: #137333; border: 1px solid #137333; }
+  .tag-soon { background: #EEF3F8; color: #1B365D; border: 1px solid #1B365D; }
+  .project-card h3 {
+    color: var(--primary);
+    margin: 0 0 10px 0;
+    font-size: 1.15rem;
+  }
+  .project-card p {
+    font-size: 0.95rem;
+    color: #4A5557;
+    margin: 0 0 18px 0;
+  }
+  .btn-open {
+    display: inline-block;
+    text-align: center;
+    background: var(--primary);
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1.5px solid var(--primary);
+  }
+  .btn-open:hover {
+    background: var(--accent);
+    color: #1A1A1A;
+    border-color: var(--accent);
+  }
+  .btn-disabled {
+    display: inline-block;
+    text-align: center;
+    background: var(--soft);
+    color: #6E787A;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid var(--border);
+  }
+  .contact-bar {
+    background: var(--card);
+    border: 1.5px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .mail-btn {
+    background: #5C1A24;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+  }
+  footer {
+    background: #133B3A;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 16px;
+    border-top: 4px solid var(--accent);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>Light Space News | Interactive Portal</span>
+  </div>
+  <div class="lang-switch">
+    <button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">العربية</button>
+    <button class="lang-btn" id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge" id="h-badge">منصة متخصصة في علوم الفضاء، الاتصالات الليزرية، والأمن السيبراني</div>
+    <h1 id="h-title">بوابة الدراسات التفاعلية والمشاريع البحثية — Light Space News</h1>
+    <p id="h-desc">مرجع علمي وهندسي يستعرض أحدث أبحاث الاتصالات البصرية الفضائية (FSO)، الكوكبات المدارية المنخفضة (LEO)، والشبكات الهجينة العابرة للقارات.</p>
+    <div class="editor-pill" id="h-editor">رئيس التحرير ومعدّ الأبحاث: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية</div>
+  </div>
+
+  <h2 class="sec-title" id="sec-heading">الأبحاث التفاعلية والإصدارات المنشورة</h2>
+
+  <div class="grid">
+    <!-- CARD 1: ASSAM 2026 -->
+    <div class="project-card featured">
+      <div>
+        <span class="tag tag-live" id="c1-tag">متاح الآن • تفاعلي ثلاثي اللغة</span>
+        <h3 id="c1-title">دراسة مؤتمر ASSAM 2026: التحالف الفضائي الإقليمي وشبكة (FSO/RF)</h3>
+        <p id="c1-desc">دراسة استراتيجية وهندسية متكاملة لربط الشرق الأوسط والقرن الأفريقي وجنوب شرق آسيا عبر كوكبة مدارية ليزرية-راديوية مؤمنة بالتشفير الكمي، تتضمن 5 رسومات علمية ومحاكي الطقس الهجين.</p>
+      </div>
+      <a href="assam2026.html" class="btn-open" id="c1-btn">فتح الدراسة التفاعلية والرسومات ←</a>
+    </div>
+
+    <!-- CARD 2: FSO/RF HYBRID SYSTEMS -->
+    <div class="project-card upcoming">
+      <div>
+        <span class="tag tag-soon" id="c2-tag">إصدار قادم • ملف تقني</span>
+        <h3 id="c2-title">هندسة الأنظمة الهجينة (FSO/RF) وتحديات التوهين الجوي</h3>
+        <p id="c2-desc">تحليل هندسي معمّق لخوارزميات التبديل الذكي بين الحزم الليزرية والترددات الراديوية وتصميم المحطات الأرضية البصرية (OGS) في البيئات المناخية المتنوعة.</p>
+      </div>
+      <span class="btn-disabled" id="c2-btn">قيد الإعداد للنشر</span>
+    </div>
+
+    <!-- CARD 3: QUANTUM SPACE SECURITY -->
+    <div class="project-card upcoming">
+      <div>
+        <span class="tag tag-soon" id="c3-tag">إصدار قادم • الأمن الفضائي</span>
+        <h3 id="c3-title">توزيع المفاتيح الكمومية عبر الأقمار الصناعية (Satellite QKD)</h3>
+        <p id="c3-desc">استعراض تطبيقات الفيزياء الكمومية وتشفير ما بعد الكم (PQC) في حماية الروابط الليزرية بين الأقمار الصناعية (OISL) من التنصت والحرب الإلكترونية.</p>
+      </div>
+      <span class="btn-disabled" id="c3-btn">قيد الإعداد للنشر</span>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <div>
+      <strong style="color:#133B3A; font-size:1.05rem;" id="ct-title">للتواصل العلمي، الاستشارات البحثية، أو طلب نسخ PDF و Word:</strong><br>
+      <span style="color:#4A5557; font-size:0.92rem;" id="ct-sub">البريد الرسمي لمنصة Light Space News: lsnews26@gmail.com</span>
+    </div>
+    <a href="mailto:lsnews26@gmail.com" class="mail-btn" id="ct-btn">إرسال بريد إلكتروني ✉️</a>
+  </div>
+</div>
+
+<footer id="footer-txt">
+  © 2026 Light Space News | إعداد وتطوير: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية | lsnews26@gmail.com
+</footer>
+
+<script>
+const portalData = {
+  ar: {
+    dir: "rtl",
+    badge: "منصة متخصصة في علوم الفضاء، الاتصالات الليزرية، والأمن السيبراني",
+    title: "بوابة الدراسات التفاعلية والمشاريع البحثية — Light Space News",
+    desc: "مرجع علمي وهندسي يستعرض أحدث أبحاث الاتصالات البصرية الفضائية (FSO)، الكوكبات المدارية المنخفضة (LEO)، والشبكات الهجينة العابرة للقارات.",
+    editor: "رئيس التحرير ومعدّ الأبحاث: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية",
+    sec: "الأبحاث التفاعلية والإصدارات المنشورة",
+    c1Tag: "متاح الآن • تفاعلي ثلاثي اللغة",
+    c1Title: "دراسة مؤتمر ASSAM 2026: التحالف الفضائي الإقليمي وشبكة (FSO/RF)",
+    c1Desc: "دراسة استراتيجية وهندسية متكاملة لربط الشرق الأوسط والقرن الأفريقي وجنوب شرق آسيا عبر كوكبة مدارية ليزرية-راديوية مؤمنة بالتشفير الكمي، تتضمن 5 رسومات علمية ومحاكي الطقس الهجين.",
+    c1Btn: "فتح الدراسة التفاعلية والرسومات ←",
+    c2Tag: "إصدار قادم • ملف تقني",
+    c2Title: "هندسة الأنظمة الهجينة (FSO/RF) وتحديات التوهين الجوي",
+    c2Desc: "تحليل هندسي معمّق لخوارزميات التبديل الذكي بين الحزم الليزرية والترددات الراديوية وتصميم المحطات الأرضية البصرية (OGS).",
+    c2Btn: "قيد الإعداد للنشر",
+    c3Tag: "إصدار قادم • الأمن الفضائي",
+    c3Title: "توزيع المفاتيح الكمومية عبر الأقمار الصناعية (Satellite QKD)",
+    c3Desc: "استعراض تطبيقات الفيزياء الكمومية وتشفير ما بعد الكم (PQC) في حماية الروابط الليزرية بين الأقمار الصناعية (OISL).",
+    c3Btn: "قيد الإعداد للنشر",
+    ctTitle: "للتواصل العلمي، الاستشارات البحثية، أو طلب نسخ PDF و Word:",
+    ctSub: "البريد الرسمي لمنصة Light Space News: lsnews26@gmail.com",
+    ctBtn: "إرسال بريد إلكتروني ✉️",
+    footer: "© 2026 Light Space News | إعداد وتطوير: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية | lsnews26@gmail.com"
+  },
+  tr: {
+    dir: "ltr",
+    badge: "Uzay Bilimleri, Lazer Haberleşme ve Siber Güvenlik Platformu",
+    title: "Etkileşimli Araştırma ve Mühendislik Portalı — Light Space News",
+    desc: "Serbest Uzay Optik Haberleşmesi (FSO), Alçak Dünya Yörüngesi (LEO) takımyıldızları ve kıtalararası hibrit ağlar üzerine bilimsel çalışmalar.",
+    editor: "Genel Yayın Yönetmeni ve Araştırmacı: Müh. Sahar Zaki — Kablosuz Lazer Haberleşme Y. Lisansı",
+    sec: "Yayınlanan Etkileşimli Çalışmalar ve Projeler",
+    c1Tag: "Şimdi Yayında • Üç Dilli Etkileşimli",
+    c1Title: "ASSAM 2026 Kongre Çalışması: Bölgesel Uydu İttifakı ve Hibrit (FSO/RF) Ağı",
+    c1Desc: "Orta Doğu, Afrika Boynuzu ve Güneydoğu Asya'yı kuantum korumalı lazer-radyo uydularıyla bağlayan kapsamlı stratejik ve mühendislik çalışması (5 bilimsel grafik ve simülatör içerir).",
+    c1Btn: "Etkileşimli Çalışmayı ve Grafikleri Aç →",
+    c2Tag: "Yakında • Teknik Dosya",
+    c2Title: "Hibrit (FSO/RF) Sistem Mühendisliği ve Atmosferik Zayıflama Çözümleri",
+    c2Desc: "Lazer ışınları ve radyo frekansları arasındaki akıllı anahtarlama algoritmaları ve Optik Yer İstasyonu (OGS) tasarımı üzerine derinlemesine analiz.",
+    c2Btn: "Yayın İçin Hazırlanıyor",
+    c3Tag: "Yakında • Uzay Güvenliği",
+    c3Title: "Uydular Arası Kuantum Anahtar Dağıtımı (Satellite QKD)",
+    c3Desc: "Uydular arası lazer bağlantılarının (OISL) korunmasında kuantum fiziği ve kuantum sonrası şifreleme (PQC) uygulamaları.",
+    c3Btn: "Yayın İçin Hazırlanıyor",
+    ctTitle: "Bilimsel İletişim, Araştırma Danışmanlığı veya PDF/Word Talepleri İçin:",
+    ctSub: "Light Space News Resmi E-posta Adresi: lsnews26@gmail.com",
+    ctBtn: "E-posta Gönder ✉️",
+    footer: "© 2026 Light Space News | Hazırlayan: Müh. Sahar Zaki — Kablosuz Lazer Haberleşme Y. Lisansı | lsnews26@gmail.com"
+  },
+  en: {
+    dir: "ltr",
+    badge: "Space Science, Laser Communications & Cybersecurity Platform",
+    title: "Interactive Research & Engineering Portal — Light Space News",
+    desc: "A scientific and engineering hub exploring Free-Space Optical (FSO) communications, Low Earth Orbit (LEO) constellations, and intercontinental hybrid networks.",
+    editor: "Editor-in-Chief & Principal Researcher: Eng. Sahar Zaki — M.Sc. Wireless Laser Communications",
+    sec: "Published Interactive Studies & Research Releases",
+    c1Tag: "Live Now • Trilingual Interactive",
+    c1Title: "ASSAM 2026 Congress Study: Regional Satellite Alliance & Hybrid (FSO/RF) Network",
+    c1Desc: "A comprehensive strategic and engineering study connecting the Middle East, Horn of Africa, and Southeast Asia via quantum-secured LEO FSO/RF satellites, featuring 5 scientific figures and a live weather simulator.",
+    c1Btn: "Open Interactive Study & Figures →",
+    c2Tag: "Coming Soon • Technical Dossier",
+    c2Title: "Hybrid (FSO/RF) System Engineering & Atmospheric Attenuation Mitigation",
+    c2Desc: "In-depth engineering analysis of smart optical-to-RF switching algorithms and Optical Ground Station (OGS) architecture across diverse climates.",
+    c2Btn: "In Preparation",
+    c3Tag: "Coming Soon • Space Security",
+    c3Title: "Satellite Quantum Key Distribution (QKD) & Post-Quantum Links",
+    c3Desc: "Exploring quantum physics and Post-Quantum Cryptography (PQC) to secure Optical Inter-Satellite Links (OISL) against electronic warfare.",
+    c3Btn: "In Preparation",
+    ctTitle: "For Scientific Inquiries, Research Collaboration, or PDF/Word Copies:",
+    ctSub: "Official Light Space News Contact Email: lsnews26@gmail.com",
+    ctBtn: "Send Email ✉️",
+    footer: "© 2026 Light Space News | Prepared by: Eng. Sahar Zaki — M.Sc. Wireless Laser Communications | lsnews26@gmail.com"
+  }
+};
+
+function setLang(lang) {
+  const d = portalData[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = d.dir;
+  ['ar', 'tr', 'en'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang));
+
+  document.getElementById('h-badge').textContent = d.badge;
+  document.getElementById('h-title').textContent = d.title;
+  document.getElementById('h-desc').textContent = d.desc;
+  document.getElementById('h-editor').textContent = d.editor;
+  document.getElementById('sec-heading').textContent = d.sec;
+
+  document.getElementById('c1-tag').textContent = d.c1Tag;
+  document.getElementById('c1-title').textContent = d.c1Title;
+  document.getElementById('c1-desc').textContent = d.c1Desc;
+  document.getElementById('c1-btn').textContent = d.c1Btn;
+
+  document.getElementById('c2-tag').textContent = d.c2Tag;
+  document.getElementById('c2-title').textContent = d.c2Title;
+  document.getElementById('c2-desc').textContent = d.c2Desc;
+  document.getElementById('c2-btn').textContent = d.c2Btn;
+
+  document.getElementById('c3-tag').textContent = d.c3Tag;
+  document.getElementById('c3-title').textContent = d.c3Title;
+  document.getElementById('c3-desc').textContent = d.c3Desc;
+  document.getElementById('c3-btn').textContent = d.c3Btn;
+
+  document.getElementById('ct-title').textContent = d.ctTitle;
+  document.getElementById('ct-sub').textContent = d.ctSub;
+  document.getElementById('ct-btn').textContent = d.ctBtn;
+  document.getElementById('footer-txt').textContent = d.footer;
+}
+</script>
+</body>
+</html>

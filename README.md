@@ -1,1 +1,1 @@
-# Light-Space-News-
+# Light-Space-News

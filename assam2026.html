@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASSAM 2026 | Eng. Sahar Zaki - Interactive Study & Figures</title>
+<style>
+  :root {
+    --primary: #133B3A;
+    --accent: #B88B4A;
+    --bg: #FAF8F3;
+    --card-bg: #FFFFFF;
+    --soft-bg: #EFF4F2;
+    --text: #143A39;
+    --border: #CFE0DC;
+  }
+  body.theme-tr {
+    --primary: #5C1A24;
+    --accent: #B0894C;
+    --bg: #FBF8F6;
+    --card-bg: #FFFFFF;
+    --soft-bg: #F9F2F3;
+    --text: #2D161A;
+    --border: #E2CDD0;
+  }
+  body.theme-en {
+    --primary: #1B365D;
+    --accent: #3A7CA5;
+    --bg: #F6F9FC;
+    --card-bg: #FFFFFF;
+    --soft-bg: #EEF3F8;
+    --text: #16263E;
+    --border: #CBD8E6;
+  }
+  * { box-sizing: border-box; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  .topbar {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-bottom: 4px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-title { font-weight: bold; font-size: 1.05rem; }
+  .lang-btns { display: flex; gap: 8px; }
+  .lang-btn {
+    background: rgba(255,255,255,0.15);
+    color: #FFFFFF;
+    border: 1.5px solid var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.88rem;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #1A1A1A;
+  }
+  .container { max-width: 1100px; margin: 22px auto; padding: 0 16px; }
+  .hero {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-top: 6px solid var(--primary);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--soft-bg);
+    color: var(--primary);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  h1 { color: var(--primary); font-size: 1.55rem; margin: 6px 0 12px 0; }
+  .meta-box {
+    background: var(--soft-bg);
+    border-inline-start: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    background: var(--card-bg);
+    color: var(--primary);
+    border: 1.5px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.92rem;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card h3 { color: var(--primary); margin-top: 0; font-size: 1.08rem; }
+  .fig-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .fig-header {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 5px;
+  }
+  .fig-caption {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    background: var(--soft-bg);
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .sim-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--primary);
+    background: var(--card-bg);
+    color: var(--primary);
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .sim-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+  .sim-status {
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--soft-bg);
+    border-inline-start: 4px solid var(--accent);
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: var(--card-bg);
+  }
+  th {
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 10px;
+    text-align: inherit;
+  }
+  td {
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+  }
+  tr:nth-child(even) td { background: var(--soft-bg); }
+  footer {
+    background: var(--primary);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 16px;
+    margin-top: 30px;
+    border-top: 4px solid var(--accent);
+    font-size: 0.9rem;
+  }
+  svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+</style>
+</head>
+<body class="theme-ar">
+
+<div class="topbar">
+  <div class="topbar-title" id="nav-brand">ASSAM 2026 | الدراسة التفاعلية والرسومات الهندسية</div>
+  <div class="lang-btns">
+    <button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">العربية</button>
+    <button class="lang-btn" id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <div class="badge" id="conf-name">مؤتمر مركز المدافعين عن العدالة للدراسات الاستراتيجية — ASSAM 2026</div>
+    <h1 id="main-title">التحالف الفضائي الإقليمي وشبكة الاتصالات الهجينة الليزرية-الراديوية (FSO/RF): نحو سيادة رقمية وترابط عابر للقارات</h1>
+    <div class="meta-box" id="author-info">
+      إعداد الباحثة: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية ورئيس تحرير منصة Light Space News | بريد التواصل: lsnews26@gmail.com
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab1-btn" onclick="openTab('tab1')">1. المحاور الاستراتيجية والهندسية</button>
+    <button class="tab-btn" id="tab2-btn" onclick="openTab('tab2')">2. الرسومات والمخططات العلمية (Figures 1–5)</button>
+    <button class="tab-btn" id="tab3-btn" onclick="openTab('tab3')">3. محاكي الطقس الهجين (FSO/RF) والمقارنة</button>
+  </div>
+
+  <!-- TAB 1: STRATEGIC & TECHNICAL PILLARS -->
+  <div id="tab1" class="section-panel active">
+    <div class="grid-3" id="pillars-grid"></div>
+  </div>
+
+  <!-- TAB 2: ALL 5 SCIENTIFIC VECTOR FIGURES -->
+  <div id="tab2" class="section-panel">
+    <!-- FIGURE 1 -->
+    <div class="fig-card">
+      <div class="fig-header" id="fig1-title">الشكل (1): مخطط البنية الهجينة (Hybrid FSO/RF) وتنوع المواقع الأرضية (Site Diversity)</div>
+      <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="280" fill="#FFFFFF" rx="8"/>
+        <path d="M 40 65 Q 400 10 760 65" fill="none" stroke="#B88B4A" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="400" y="22" font-size="13" fill="#5A5550" text-anchor="middle" font-weight="bold">Low Earth Orbit (LEO Constellation: 550 – 600 km Altitude)</text>
+
+        <rect x="110" y="42" width="150" height="38" rx="6" fill="#133B3A" stroke="#B88B4A" stroke-width="2"/>
+        <text x="185" y="65" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">LEO Satellite-2</text>
+
+        <rect x="540" y="42" width="150" height="38" rx="6" fill="#133B3A" stroke="#B88B4A" stroke-width="2"/>
+        <text x="615" y="65" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">LEO Satellite-1</text>
+
+        <line x1="265" y1="61" x2="535" y2="61" stroke="#B88B4A" stroke-width="3"/>
+        <polygon points="538,61 528,56 528,66" fill="#B88B4A"/>
+        <polygon points="262,61 272,56 272,66" fill="#B88B4A"/>
+        <rect x="305" y="47" width="190" height="26" rx="4" fill="#FAF8F3" stroke="#B88B4A" stroke-width="1.5"/>
+        <text x="400" y="64" font-size="12" fill="#5C1A24" text-anchor="middle" font-weight="bold">Optical ISL (10–100 Gbps)</text>
+
+        <!-- Clear Laser -->
+        <line x1="615" y1="82" x2="615" y2="195" stroke="#00A878" stroke-width="3.5"/>
+        <polygon points="615,198 609,187 621,187" fill="#00A878"/>
+        <rect x="520" y="118" width="190" height="44" rx="5" fill="#FFFFFF" stroke="#00A878" stroke-width="1.5"/>
+        <text x="615" y="136" font-size="12" fill="#007A56" text-anchor="middle" font-weight="bold">Narrow FSO Laser Beam</text>
+        <text x="615" y="153" font-size="11" fill="#133B3A" text-anchor="middle">Quantum Secured (QKD/PQC)</text>
+
+        <!-- Cloud & RF Backup -->
+        <ellipse cx="235" cy="136" rx="75" ry="22" fill="#D8DEE4" stroke="#8C959F" stroke-width="1.5"/>
+        <text x="235" y="140" font-size="12" fill="#24292F" text-anchor="middle" font-weight="bold">Dense Cloud / Fog</text>
+        <line x1="205" y1="82" x2="225" y2="112" stroke="#C93B3B" stroke-width="2.2" stroke-dasharray="4,3"/>
+
+        <line x1="150" y1="82" x2="135" y2="195" stroke="#1B365D" stroke-width="2.8" stroke-dasharray="6,4"/>
+        <polygon points="135,198 131,186 142,188" fill="#1B365D"/>
+        <rect x="25" y="118" width="125" height="44" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.5"/>
+        <text x="87" y="136" font-size="11.5" fill="#1B365D" text-anchor="middle" font-weight="bold">RF Backup Link</text>
+        <text x="87" y="153" font-size="10.5" fill="#1B365D" text-anchor="middle">Auto-Switch 99.9%</text>
+
+        <!-- Ground Stations -->
+        <rect x="85" y="200" width="200" height="46" rx="6" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+        <text x="185" y="219" font-size="12" fill="#1B365D" text-anchor="middle" font-weight="bold">Ground Station B (Backup)</text>
+        <text x="185" y="236" font-size="10.5" fill="#5A5550" text-anchor="middle">(Cloudy — RF / Site Handover)</text>
+
+        <rect x="515" y="200" width="200" height="46" rx="6" fill="#FFFFFF" stroke="#133B3A" stroke-width="2"/>
+        <text x="615" y="219" font-size="12" fill="#133B3A" text-anchor="middle" font-weight="bold">Optical Ground Station A</text>
+        <text x="615" y="236" font-size="10.5" fill="#5A5550" text-anchor="middle">(Clear Sky — High Throughput)</text>
+
+        <line x1="290" y1="223" x2="510" y2="223" stroke="#B88B4A" stroke-width="2.8"/>
+        <text x="400" y="268" font-size="12" fill="#133B3A" text-anchor="middle" font-weight="bold">Terrestrial Fiber Backbone &amp; Regional Data Centers (Site Diversity)</text>
+      </svg>
+      <div class="fig-caption" id="fig1-cap">يوضح التكامل بين الروابط الليزرية بين الأقمار (ISL: 10–100 Gbps) والهبوط الهجين (FSO/RF) مع تنوع المواقع الأرضية والتشفير الكمي (QKD/PQC).</div>
+    </div>
+
+    <!-- FIGURE 2 -->
+    <div class="fig-card">
+      <div class="fig-header" id="fig2-title">الشكل (2): مقارنة زمن الاستجابة (End-to-End Latency) بين الشرق الأوسط وجنوب شرق آسيا</div>
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="260" fill="#FFFFFF" rx="8"/>
+        <line x1="90" y1="210" x2="740" y2="210" stroke="#333" stroke-width="2"/>
+        <line x1="90" y1="30" x2="90" y2="210" stroke="#333" stroke-width="2"/>
+        <line x1="90" y1="150" x2="740" y2="150" stroke="#DDD" stroke-dasharray="4,4"/>
+        <line x1="90" y1="90" x2="740" y2="90" stroke="#DDD" stroke-dasharray="4,4"/>
+        <text x="80" y="214" font-size="11" text-anchor="end">0 ms</text>
+        <text x="80" y="154" font-size="11" text-anchor="end">100 ms</text>
+        <text x="80" y="94" font-size="11" text-anchor="end">200 ms</text>
+        <text x="80" y="36" font-size="11" text-anchor="end">300 ms</text>
+
+        <!-- Bar 1: GEO 265ms -->
+        <rect x="150" y="51" width="110" height="159" fill="#8C959F" rx="4"/>
+        <text x="205" y="43" font-size="13" font-weight="bold" text-anchor="middle" fill="#231F20">265 ms</text>
+        <text x="205" y="232" font-size="12" font-weight="bold" text-anchor="middle" fill="#231F20">GEO Satellites (Legacy)</text>
+
+        <!-- Bar 2: Submarine 118ms -->
+        <rect x="355" y="139" width="110" height="71" fill="#5C1A24" rx="4"/>
+        <text x="410" y="131" font-size="13" font-weight="bold" text-anchor="middle" fill="#5C1A24">118 ms</text>
+        <text x="410" y="232" font-size="12" font-weight="bold" text-anchor="middle" fill="#5C1A24">Submarine Cables</text>
+
+        <!-- Bar 3: LEO FSO 72ms -->
+        <rect x="560" y="167" width="110" height="43" fill="#133B3A" rx="4"/>
+        <text x="615" y="159" font-size="13" font-weight="bold" text-anchor="middle" fill="#133B3A">72 ms</text>
+        <text x="615" y="232" font-size="12" font-weight="bold" text-anchor="middle" fill="#133B3A">LEO FSO Alliance</text>
+
+        <rect x="515" y="65" width="200" height="44" rx="6" fill="#EFF4F2" stroke="#B88B4A" stroke-width="1.5"/>
+        <text x="615" y="84" font-size="12" font-weight="bold" text-anchor="middle" fill="#133B3A">~39% Lower Latency</text>
+        <text x="615" y="100" font-size="11" text-anchor="middle" fill="#5C1A24">vs. Submarine Cables</text>
+        <line x1="615" y1="109" x2="615" y2="143" stroke="#B88B4A" stroke-width="2"/>
+        <polygon points="615,146 610,138 620,138" fill="#B88B4A"/>
+      </svg>
+      <div class="fig-caption" id="fig2-cap">مقارنة كمية لزمن الاستجابة تُظهر تفوق شبكة LEO FSO بخفض التأخير بنسبة ~39% (72 ms) مقارنة بمسارات الكابلات البحرية الالتفافية (118 ms).</div>
+    </div>
+
+    <!-- FIGURE 3 -->
+    <div class="fig-card">
+      <div class="fig-header" id="fig3-title">الشكل (3): استمرارية الشبكة (Network Availability) في ظل التوهين الجوي والغيوم الكثيفة</div>
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="260" fill="#FFFFFF" rx="8"/>
+        <line x1="90" y1="210" x2="740" y2="210" stroke="#333" stroke-width="2"/>
+        <line x1="90" y1="30" x2="90" y2="210" stroke="#333" stroke-width="2"/>
+        <text x="80" y="42" font-size="11" text-anchor="end">100%</text>
+        <text x="80" y="125" font-size="11" text-anchor="end">92%</text>
+        <text x="80" y="210" font-size="11" text-anchor="end">85%</text>
+        <text x="90" y="230" font-size="11" text-anchor="middle">0 dB</text>
+        <text x="415" y="230" font-size="11" text-anchor="middle">22 dB (Heavy Cloud)</text>
+        <text x="740" y="230" font-size="11" text-anchor="middle">45 dB (Severe Storm)</text>
+
+        <!-- Target 99.9% Line -->
+        <line x1="90" y1="44" x2="740" y2="44" stroke="#B88B4A" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <text x="230" y="36" font-size="11.5" font-weight="bold" fill="#8C6223">Target Carrier-Grade Availability (99.9%)</text>
+
+        <!-- Proposed Hybrid + Site Diversity -->
+        <line x1="90" y1="42" x2="740" y2="43" stroke="#133B3A" stroke-width="3.5"/>
+        <!-- Single-Site Hybrid -->
+        <path d="M 90 42 Q 420 52 740 85" fill="none" stroke="#1B365D" stroke-width="2.5" stroke-dasharray="8,4"/>
+        <!-- FSO Only -->
+        <path d="M 90 42 Q 280 48 360 125 T 550 205" fill="none" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="4,4"/>
+
+        <!-- Legend -->
+        <rect x="115" y="135" width="335" height="66" rx="6" fill="#FAF8F3" stroke="#B88B4A" stroke-width="1.2"/>
+        <line x1="125" y1="150" x2="155" y2="150" stroke="#133B3A" stroke-width="3.5"/>
+        <text x="165" y="154" font-size="11" font-weight="bold" fill="#133B3A">Proposed Hybrid FSO/RF + Site Diversity (99.94%)</text>
+        <line x1="125" y1="170" x2="155" y2="170" stroke="#1B365D" stroke-width="2.5" stroke-dasharray="6,3"/>
+        <text x="165" y="174" font-size="11" fill="#1B365D">Single-Site Hybrid (FSO/RF)</text>
+        <line x1="125" y1="190" x2="155" y2="190" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <text x="165" y="194" font-size="11" fill="#C93B3B">FSO Only (Single Optical Link)</text>
+      </svg>
+      <div class="fig-caption" id="fig3-cap">يثبت المنحنى الهندسي أن دمج التبديل الذكي (FSO/RF) مع التنوع الجغرافي للمحطات يحافظ على توافر الشبكة فوق مستوى 99.9% في أصعب الظروف الجوية.</div>
+    </div>
+
+    <!-- FIGURE 4 -->
+    <div class="fig-card">
+      <div class="fig-header" id="fig4-title">الشكل (4): التحليل الاقتصادي للتكلفة الإجمالية للملكية (10-Year TCO) وتوفير ~60%</div>
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="260" fill="#FFFFFF" rx="8"/>
+        <line x1="90" y1="210" x2="740" y2="210" stroke="#333" stroke-width="2"/>
+        <line x1="90" y1="30" x2="90" y2="210" stroke="#333" stroke-width="2"/>
+        <text x="80" y="210" font-size="11" text-anchor="end">$0M</text>
+        <text x="80" y="120" font-size="11" text-anchor="end">$800M</text>
+        <text x="80" y="38" font-size="11" text-anchor="end">$1600M</text>
+        <text x="90" y="230" font-size="11" text-anchor="middle">Year 1</text>
+        <text x="415" y="230" font-size="11" text-anchor="middle">Year 5</text>
+        <text x="740" y="230" font-size="11" text-anchor="middle">Year 10</text>
+
+        <!-- Standalone National Constellation -->
+        <line x1="90" y1="100" x2="740" y2="42" stroke="#5C1A24" stroke-width="2.8" stroke-dasharray="7,4"/>
+        <!-- Foreign Leasing -->
+        <line x1="90" y1="195" x2="740" y2="52" stroke="#8C959F" stroke-width="2.5" stroke-dasharray="4,4"/>
+        <!-- Regional Alliance Shared -->
+        <line x1="90" y1="168" x2="740" y2="142" stroke="#133B3A" stroke-width="3.5"/>
+
+        <rect x="470" y="82" width="185" height="42" rx="6" fill="#EFF4F2" stroke="#B88B4A" stroke-width="1.5"/>
+        <text x="562" y="100" font-size="12" font-weight="bold" text-anchor="middle" fill="#133B3A">~60% TCO Savings</text>
+        <text x="562" y="116" font-size="11" text-anchor="middle" fill="#5C1A24">via Joint Alliance</text>
+
+        <!-- Legend -->
+        <rect x="110" y="36" width="315" height="62" rx="6" fill="#FAF8F3" stroke="#B88B4A" stroke-width="1.2"/>
+        <line x1="120" y1="50" x2="150" y2="50" stroke="#5C1A24" stroke-width="2.8" stroke-dasharray="6,3"/>
+        <text x="158" y="54" font-size="11" fill="#5C1A24" font-weight="bold">Standalone National Constellation</text>
+        <line x1="120" y1="69" x2="150" y2="69" stroke="#8C959F" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <text x="158" y="73" font-size="11" fill="#555">Cumulative Foreign Bandwidth Leasing</text>
+        <line x1="120" y1="88" x2="150" y2="88" stroke="#133B3A" stroke-width="3.5"/>
+        <text x="158" y="92" font-size="11" fill="#133B3A" font-weight="bold">Regional Satellite Alliance (Shared)</text>
+      </svg>
+      <div class="fig-caption" id="fig4-cap">يوضح التوفير الاستراتيجي بنسبة تصل إلى 60% في التكلفة التراكمية لمدة 10 سنوات عند الاستثمار المشترك مقارنة بالاستثمار المنفرد أو الاستئجار المستمر.</div>
+    </div>
+
+    <!-- FIGURE 5 -->
+    <div class="fig-card">
+      <div class="fig-header" id="fig5-title">الشكل (5): خارطة الطريق الزمنية لنمو الكوكبة وتطور سعة النقل الليزرية (Phased Rollout)</div>
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="260" fill="#FFFFFF" rx="8"/>
+        <line x1="90" y1="210" x2="740" y2="210" stroke="#333" stroke-width="2"/>
+        <line x1="90" y1="30" x2="90" y2="210" stroke="#333" stroke-width="2"/>
+
+        <!-- Phase 1 -->
+        <rect x="145" y="192" width="110" height="18" fill="#B88B4A" rx="3"/>
+        <text x="200" y="185" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#5C1A24">Consortium &amp; ITU</text>
+        <text x="200" y="232" font-size="12" font-weight="bold" text-anchor="middle">Phase 1: Foundation</text>
+
+        <!-- Phase 2 -->
+        <rect x="355" y="162" width="52" height="48" fill="#133B3A" rx="3"/>
+        <text x="381" y="155" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#133B3A">24 Sats</text>
+        <rect x="413" y="170" width="52" height="40" fill="#B88B4A" rx="3"/>
+        <text x="439" y="163" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#8C6223">20 Gbps</text>
+        <text x="410" y="232" font-size="12" font-weight="bold" text-anchor="middle">Phase 2: Pilot Launch</text>
+
+        <!-- Phase 3 -->
+        <rect x="565" y="66" width="52" height="144" fill="#133B3A" rx="3"/>
+        <text x="591" y="58" font-size="12" font-weight="bold" text-anchor="middle" fill="#133B3A">96 Sats</text>
+        <rect x="623" y="60" width="52" height="150" fill="#B88B4A" rx="3"/>
+        <text x="649" y="52" font-size="12" font-weight="bold" text-anchor="middle" fill="#8C6223">100 Gbps</text>
+        <text x="620" y="232" font-size="12" font-weight="bold" text-anchor="middle">Phase 3: Full Mesh</text>
+
+        <!-- Legend -->
+        <rect x="115" y="38" width="240" height="50" rx="6" fill="#FAF8F3" stroke="#B88B4A" stroke-width="1.2"/>
+        <rect x="125" y="48" width="14" height="14" fill="#133B3A"/>
+        <text x="146" y="59" font-size="11" font-weight="bold" fill="#133B3A">Active LEO Satellites (Count)</text>
+        <rect x="125" y="68" width="14" height="14" fill="#B88B4A"/>
+        <text x="146" y="79" font-size="11" font-weight="bold" fill="#8C6223">Optical ISL Throughput (Gbps)</text>
+      </svg>
+      <div class="fig-caption" id="fig5-cap">يعرض التدرج المرحلي من التأسيس والتسجيل الدولي (المرحلة 1)، إلى الإطلاق التجريبي لـ 24 قمراً بسعة 20 Gbps (المرحلة 2)، وصولاً إلى 96 قمراً وسعة 100 Gbps (المرحلة 3).</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: HYBRID SIMULATOR & COMPARISON TABLE -->
+  <div id="tab3" class="section-panel">
+    <div class="card" style="margin-bottom:18px;">
+      <h3 id="sim-title">محاكي الاستجابة الذكية للنظام الهجين (FSO/RF &amp; Site Diversity)</h3>
+      <p id="sim-desc">اختر الحالة الجوية أو التهديد السيبراني لمشاهدة كيفية استجابة الشبكة المدارية تلقائياً:</p>
+      <div class="sim-controls">
+        <button class="sim-btn active" id="sbtn-clear" onclick="setSim('clear')">☀️ جو صافٍ (Clear Sky)</button>
+        <button class="sim-btn" id="sbtn-cloud" onclick="setSim('cloud')">☁️ غيوم كثيفة / أمطار (Dense Cloud)</button>
+        <button class="sim-btn" id="sbtn-jam" onclick="setSim('jam')">🛡️ تشويش إلكتروني (RF Jamming)</button>
+      </div>
+      <div class="sim-status" id="sim-output">
+        الحالة النشطة: القناة الليزرية الضيقة (FSO) تعمل بكامل طاقتها (100 Gbps) مع التشفير الكمي (QKD/PQC) وزمن استجابة 72 ms.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="tbl-title">جدول المقارنة الشاملة للبنى التحتية</h3>
+      <table id="comp-table"></table>
+    </div>
+  </div>
+</div>
+
+<footer id="footer-text">
+  ASSAM 2026 | إعداد: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية ورئيس تحرير منصة Light Space News | lsnews26@gmail.com
+</footer>
+
+<script>
+const data = {
+  ar: {
+    dir: "rtl", theme: "theme-ar",
+    nav: "ASSAM 2026 | الدراسة التفاعلية والرسومات الهندسية",
+    conf: "مؤتمر مركز المدافعين عن العدالة للدراسات الاستراتيجية — ASSAM 2026",
+    title: "التحالف الفضائي الإقليمي وشبكة الاتصالات الهجينة الليزرية-الراديوية (FSO/RF): نحو سيادة رقمية وترابط عابر للقارات",
+    author: "إعداد الباحثة: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية ورئيس تحرير منصة Light Space News | بريد التواصل: lsnews26@gmail.com",
+    tabs: ["1. المحاور الاستراتيجية والهندسية", "2. الرسومات والمخططات العلمية (Figures 1–5)", "3. محاكي الطقس الهجين (FSO/RF) والمقارنة"],
+    pillars: [
+      { h: "1. الرؤية الاستراتيجية", p: "تأسيس شبكة فضائية إقليمية مستقلة تربط الشرق الأوسط والقرن الأفريقي وجنوب شرق آسيا لتجاوز نقاط اختناق الكابلات البحرية." },
+      { h: "2. الإشكالية الجيوسياسية", p: "مرور أكثر من 90% من البيانات الإقليمية عبر مضائق بحرية حساسة (باب المندب، هرمز، ملقا) يعرضها للانقطاع والتجسس." },
+      { h: "3. الهندسة المدارية (LEO)", p: "كوكبة من 60–96 قمراً على ارتفاع 550–600 كم وزاوية ميل 48°–53° توفر تغطية مركزة وزمن استجابة 72 ms." },
+      { h: "4. النظام الهجين (FSO/RF)", p: "دمج الحزم الليزرية فائقة السرعة (10–100 Gbps) مع القنوات الراديوية وتنوع المواقع الأرضية لضمان توافر 99.9%." },
+      { h: "5. الأمن الكمي (QKD/PQC)", p: "حماية الاتصالات السيادية بتوزيع المفاتيح الكمومية وخوارزميات ما بعد الكم مع حصانة ضد التشويش الإلكتروني." },
+      { h: "6. الجدوى والتكامل الصناعي", p: "توفير ~60% في التكلفة الإجمالية للملكية (TCO) والبناء على القدرات الإقليمية القائمة (TUA, ASELSAN, TÜRKSAT)." }
+    ],
+    figs: [
+      { t: "الشكل (1): مخطط البنية الهجينة (Hybrid FSO/RF) وتنوع المواقع الأرضية (Site Diversity)", c: "يوضح التكامل بين الروابط الليزرية بين الأقمار (ISL: 10–100 Gbps) والهبوط الهجين (FSO/RF) مع تنوع المواقع الأرضية والتشفير الكمي (QKD/PQC)." },
+      { t: "الشكل (2): مقارنة زمن الاستجابة (End-to-End Latency) بين الشرق الأوسط وجنوب شرق آسيا", c: "مقارنة كمية لزمن الاستجابة تُظهر تفوق شبكة LEO FSO بخفض التأخير بنسبة ~39% (72 ms) مقارنة بمسارات الكابلات البحرية الالتفافية (118 ms)." },
+      { t: "الشكل (3): استمرارية الشبكة (Network Availability) في ظل التوهين الجوي والغيوم الكثيفة", c: "يثبت المنحنى الهندسي أن دمج التبديل الذكي (FSO/RF) مع التنوع الجغرافي للمحطات يحافظ على توافر الشبكة فوق مستوى 99.9%." },
+      { t: "الشكل (4): التحليل الاقتصادي للتكلفة الإجمالية للملكية (10-Year TCO) وتوفير ~60%", c: "يوضح التوفير الاستراتيجي بنسبة تصل إلى 60% في التكلفة التراكمية لمدة 10 سنوات عند الاستثمار المشترك ضمن التحالف." },
+      { t: "الشكل (5): خارطة الطريق الزمنية لنمو الكوكبة وتطور سعة النقل الليزرية (Phased Rollout)", c: "يعرض التدرج المرحلي من التأسيس (المرحلة 1)، إلى الإطلاق التجريبي لـ 24 قمراً بسعة 20 Gbps (المرحلة 2)، وصولاً إلى 96 قمراً وسعة 100 Gbps (المرحلة 3)." }
+    ],
+    sim: {
+      title: "محاكي الاستجابة الذكية للنظام الهجين (FSO/RF & Site Diversity)",
+      desc: "اختر الحالة الجوية أو التهديد السيبراني لمشاهدة كيفية استجابة الشبكة المدارية تلقائياً:",
+      btns: ["☀️ جو صافٍ (Clear Sky)", "☁️ غيوم كثيفة / أمطار (Dense Cloud)", "🛡️ تشويش إلكتروني (RF Jamming)"],
+      states: {
+        clear: "الحالة النشطة: القناة الليزرية الضيقة (FSO) تعمل بكامل طاقتها (100 Gbps) مع التشفير الكمي (QKD/PQC) وزمن استجابة 72 ms.",
+        cloud: "الحالة النشطة: تفعيل التبديل الذكي للقناة الراديوية (RF) وتحويل المسار تلقائياً عبر ISL لمحطة أرضية بديلة صافية (Site Diversity) بتوافر 99.94%.",
+        jam: "الحالة النشطة: عزل الترددات المشوشة والاعتماد الكلي على الحزم الليزرية الضيقة غير القابلة للاعتراض أو التشويش مع حماية QKD/PQC."
+      }
+    },
+    tblTitle: "جدول المقارنة الشاملة للبنى التحتية",
+    tblHeaders: ["وجه المقارنة", "الكابلات البحرية التقليدية", "الأقمار التقليدية (RF)", "المنظومة الهجينة (LEO FSO/RF)"],
+    tblRows: [
+      ["المخاطر الفيزيائية", "مرتفعة (انقطاعات في الممرات الضيقة)", "محمية من الأعطال البحرية", "محمية بالكامل بمسارات مدارية مستقلة"],
+      ["سعة النقل", "عالية جداً لكنها مقيدة بمسارات ثابتة", "محدودة بطيف الترددات الراديوية", "فائقة (10–100 Gbps) عبر الليزر"],
+      ["زمن الاستجابة", "متوسط إلى مرتفع (118 ms)", "مرتفع جداً (265 ms)", "منخفض جداً (72 ms — تحسن 39%)"],
+      ["الأمان والتشويش", "قابلة للتنصت عند نقاط الإنزال", "عرضة للتشويش (Jamming)", "حصانة شبه مطلقة بحزم ضيقة وتشفير كمي"]
+    ],
+    footer: "ASSAM 2026 | إعداد: م. سحر زكي — ماجستير اتصالات لاسلكية ليزرية ورئيس تحرير منصة Light Space News | lsnews26@gmail.com"
+  },
+  tr: {
+    dir: "ltr", theme: "theme-tr",
+    nav: "ASSAM 2026 | Etkileşimli Çalışma ve Mühendislik Şekilleri",
+    conf: "Adaleti Savunanlar Stratejik Araştırmalar Merkezi Kongresi — ASSAM 2026",
+    title: "Bölgesel Uydu İttifakı ve Hibrit Lazer-Radyo (FSO/RF) Haberleşme Ağı: Kıtalararası Kesintisiz İletişim ve Dijital Egemenlik",
+    author: "Hazırlayan: Müh. Sahar Zaki — Kablosuz Lazer Haberleşme Yüksek Lisansı ve Light Space News Genel Yayın Yönetmeni | İletişim: lsnews26@gmail.com",
+    tabs: ["1. Stratejik ve Mühendislik Eksenleri", "2. Bilimsel Grafikler ve Şekiller (Figures 1–5)", "3. Hibrit Hava Simülatörü ve Karşılaştırma"],
+    pillars: [
+      { h: "1. Stratejik Vizyon", p: "Orta Doğu, Afrika Boynuzu ve Güneydoğu Asya'yı birbirine bağlayan egemen ve kesintisiz bir bölgesel uydu ağı kurmak." },
+      { h: "2. Jeopolitik Kırılganlık", p: "Bölgesel veri trafiğinin %90'ından fazlasının Babülmendep, Hürmüz ve Malakka boğazlarından geçmesi yüksek kesinti riski taşır." },
+      { h: "3. Yörünge Mimarisi (LEO)", p: "550–600 km irtifada ve 48°–53° eğimde 60–96 uyduluk takımyıldız, 72 ms düşük gecikme ile yoğun kapsama sağlar." },
+      { h: "4. Hibrit Sistem (FSO/RF)", p: "Ultra hızlı lazer (10–100 Gbps) ile RF yedeklemesi ve yer istasyonu çeşitliliği %99,9'un üzerinde erişilebilirlik sunar." },
+      { h: "5. Kuantum Güvenlik (QKD/PQC)", p: "Kuantum Anahtar Dağıtımı (QKD) ve Kuantum Sonrası Şifreleme (PQC) ile elektronik karıştırmaya karşı tam koruma." },
+      { h: "6. Ekonomik Verimlilik ve Sinerji", p: "Ortak yatırımla 10 yıllık TCO'da ~%60 tasarruf ve mevcut ulusal kapasitelerle (TUA, ASELSAN, TÜRKSAT) tam entegrasyon." }
+    ],
+    figs: [
+      { t: "Şekil (1): Hibrit FSO/RF Uzay-Yer Mimarisi ve Yer İstasyonu Çeşitliliği (Site Diversity)", c: "Uydular arası lazer bağlantıları (ISL: 10–100 Gbps), hibrit FSO/RF iniş kanalları ve kuantum güvenliği (QKD/PQC) entegrasyonunu gösterir." },
+      { t: "Şekil (2): Orta Doğu – Güneydoğu Asya Uçtan Uca Gecikme Süresi (Latency) Karşılaştırması", c: "Önerilen LEO FSO ağının denizaltı kablolarına (118 ms) kıyasla gecikmeyi ~%39 oranında (72 ms) azalttığını kanıtlar." },
+      { t: "Şekil (3): Atmosferik Zayıflama ve Yoğun Bulut Koşullarında Ağ Erişilebilirliği", c: "Akıllı FSO/RF geçişi ve coğrafi çeşitliliğin ağır hava koşullarında bile %99,9 üzerinde süreklilik sağladığını gösterir." },
+      { t: "Şekil (4): 10 Yıllık Toplam Sahip Olma Maliyeti (TCO) Analizi ve ~%60 Tasarruf", c: "Bölgesel ittifak üzerinden ortak yatırımın tek başına ulusal yatırıma kıyasla ~%60 maliyet tasarrufu sağladığını ortaya koyar." },
+      { t: "Şekil (5): Takımyıldızın Aşamalı Kurulum Takvimi ve Optik Kapasite Büyümesi", c: "1. Aşama kuruluştan, 24 uyduluk pilot fırlatmaya (20 Gbps) ve 96 uyduluk tam kapasite ağa (100 Gbps) geçişi gösterir." }
+    ],
+    sim: {
+      title: "Hibrit Sistem Akıllı Tepki Simülatörü (FSO/RF & Site Diversity)",
+      desc: "Uydu ağının otomatik tepkisini görmek için hava durumunu veya siber tehdidi seçin:",
+      btns: ["☀️ Açık Hava (Clear Sky)", "☁️ Yoğun Bulut / Yağmur (Dense Cloud)", "🛡️ Elektronik Karıştırma (RF Jamming)"],
+      states: {
+        clear: "Aktif Durum: Dar lazer kanalı (FSO) tam kapasite (100 Gbps), kuantum şifreleme (QKD/PQC) ve 72 ms gecikme ile çalışıyor.",
+        cloud: "Aktif Durum: Akıllı RF yedeklemesi devreye alındı ve trafik ISL üzerinden açık havadaki yedek yer istasyonuna (Site Diversity) yönlendirildi (%99,94).",
+        jam: "Aktif Durum: Karıştırılan RF bantları izole edildi; iletişim tamamen dinlenemez dar lazer ışınları (QKD/PQC) üzerinden sürdürülüyor."
+      }
+    },
+    tblTitle: "Altyapıların Kapsamlı Karşılaştırma Tablosu",
+    tblHeaders: ["Karşılaştırma Kriteri", "Denizaltı Kabloları", "Geleneksel RF Uydular", "Hibrit LEO FSO/RF Ağı"],
+    tblRows: [
+      ["Fiziksel Riskler", "Yüksek (dar boğazlarda kesinti riski)", "Deniz kazalarından bağımsız", "Tam koruma (bağımsız yörünge ağı)"],
+      ["İletim Kapasitesi", "Yüksek ancak sabit güzergâhlı", "RF spektrumu ile sınırlı", "Ultra yüksek (10–100 Gbps) lazer"],
+      ["Gecikme Süresi", "Orta – Yüksek (118 ms)", "Çok Yüksek (265 ms)", "Çok Düşük (72 ms — %39 iyileşme)"],
+      ["Güvenlik ve Karıştırma", "Kıyı istasyonlarında dinleme riski", "RF karıştırmaya (Jamming) açık", "Tam direnç (dar lazer + QKD/PQC)"]
+    ],
+    footer: "ASSAM 2026 | Hazırlayan: Müh. Sahar Zaki — Kablosuz Lazer Haberleşme Yüksek Lisansı ve Light Space News Genel Yayın Yönetmeni | lsnews26@gmail.com"
+  },
+  en: {
+    dir: "ltr", theme: "theme-en",
+    nav: "ASSAM 2026 | Interactive Study & Engineering Figures",
+    conf: "Association of Justice Defenders Strategic Studies Center Congress — ASSAM 2026",
+    title: "Regional Satellite Alliance & Hybrid Laser-Radio (FSO/RF) Communication Network: Toward Digital Sovereignty & Intercontinental Connectivity",
+    author: "Prepared by: Eng. Sahar Zaki — M.Sc. Wireless Laser Communications & Editor-in-Chief, Light Space News | Contact: lsnews26@gmail.com",
+    tabs: ["1. Strategic & Engineering Pillars", "2. Scientific & Engineering Figures (Figures 1–5)", "3. Hybrid Weather Simulator & Benchmark"],
+    pillars: [
+      { h: "1. Strategic Vision", p: "Establish a sovereign regional space network linking the Middle East, Horn of Africa, and Southeast Asia beyond subsea chokepoints." },
+      { h: "2. Geopolitical Vulnerability", p: "Over 90% of regional data traverses narrow maritime straits (Bab el-Mandeb, Hormuz, Malacca), creating high cut and tapping risks." },
+      { h: "3. LEO Orbital Architecture", p: "A 60–96 satellite constellation at 550–600 km altitude and 48°–53° inclination delivers targeted coverage with 72 ms latency." },
+      { h: "4. Hybrid FSO/RF System", p: "Combines ultra-high-speed optical links (10–100 Gbps) with RF backup and geographic Site Diversity for >99.9% availability." },
+      { h: "5. Quantum Security (QKD/PQC)", p: "Protects sovereign communications using Quantum Key Distribution and Post-Quantum Cryptography with immunity to RF jamming." },
+      { h: "6. Economics & Industrial Synergy", p: "Achieves ~60% 10-year TCO savings while leveraging existing regional space capabilities (TUA, ASELSAN, TÜRKSAT)." }
+    ],
+    figs: [
+      { t: "Figure (1): Hybrid FSO/RF Space-Ground Architecture & Site Diversity Handover", c: "Illustrates the integration between high-capacity optical Inter-Satellite Links (ISL: 10–100 Gbps), adaptive FSO/RF downlinks, and Quantum Security." },
+      { t: "Figure (2): End-to-End Round-Trip Latency Comparison (Middle East to Southeast Asia)", c: "Quantitative latency benchmark demonstrating that the LEO FSO constellation reduces transmission delay by ~39% (72 ms vs. 118 ms)." },
+      { t: "Figure (3): Network Availability Under Atmospheric & Cloud Attenuation", c: "Engineering curve confirming that smart FSO/RF switching combined with geographic Site Diversity sustains >99.9% carrier-grade reliability." },
+      { t: "Figure (4): 10-Year Total Cost of Ownership (TCO) & Alliance Cost-Sharing Analysis", c: "Financial projection highlighting up to 60% cumulative CAPEX/OPEX savings via joint regional alliance investment." },
+      { t: "Figure (5): Phased Constellation Deployment & Optical Throughput Growth Roadmap", c: "Illustrates the three-phase rollout from consortium formation (Phase 1), 24-satellite pilot at 20 Gbps (Phase 2), to 96 satellites at 100 Gbps (Phase 3)." }
+    ],
+    sim: {
+      title: "Hybrid System Smart Response Simulator (FSO/RF & Site Diversity)",
+      desc: "Select a weather condition or cyber threat to observe the orbital network's autonomous response:",
+      btns: ["☀️ Clear Sky", "☁️ Dense Cloud / Rain", "🛡️ RF Electronic Jamming"],
+      states: {
+        clear: "Active State: Narrow optical laser channel (FSO) operating at full 100 Gbps throughput with Quantum Security (QKD/PQC) and 72 ms latency.",
+        cloud: "Active State: Smart RF failover engaged and traffic rerouted via optical ISL to a clear-sky backup ground station (Site Diversity) at 99.94% availability.",
+        jam: "Active State: Jammed RF bands isolated; communications sustained exclusively via narrow, un-jammable optical laser beams (QKD/PQC)."
+      }
+    },
+    tblTitle: "Comprehensive Infrastructure Comparison Matrix",
+    tblHeaders: ["Evaluation Metric", "Submarine Fiber Cables", "Conventional RF Satellites", "Proposed Hybrid LEO FSO/RF"],
+    tblRows: [
+      ["Physical Vulnerability", "High (chokepoints & anchors)", "Immune to maritime hazards", "Fully Resilient orbital mesh"],
+      ["Data Throughput", "High, fixed terrestrial routes", "Constrained by RF spectrum", "Ultra-High (10–100 Gbps) laser"],
+      ["Round-Trip Latency", "Moderate to High (118 ms)", "Very High (265 ms)", "Ultra-Low (72 ms — 39% faster)"],
+      ["Security & Anti-Jamming", "Tapping risks at landing stations", "Susceptible to RF jamming", "Near-Absolute Immunity (QKD/PQC)"]
+    ],
+    footer: "ASSAM 2026 | Prepared by: Eng. Sahar Zaki — M.Sc. Wireless Laser Communications & Editor-in-Chief, Light Space News | lsnews26@gmail.com"
+  }
+};
+
+let currentLang = 'ar';
+let currentSim = 'clear';
+
+function setLang(lang) {
+  currentLang = lang;
+  const d = data[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = d.dir;
+  document.body.className = d.theme;
+
+  ['ar', 'tr', 'en'].forEach(l => {
+    document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+  });
+
+  document.getElementById('nav-brand').textContent = d.nav;
+  document.getElementById('conf-name').textContent = d.conf;
+  document.getElementById('main-title').textContent = d.title;
+  document.getElementById('author-info').textContent = d.author;
+  document.getElementById('footer-text').textContent = d.footer;
+
+  document.getElementById('tab1-btn').textContent = d.tabs[0];
+  document.getElementById('tab2-btn').textContent = d.tabs[1];
+  document.getElementById('tab3-btn').textContent = d.tabs[2];
+
+  // Pillars
+  const grid = document.getElementById('pillars-grid');
+  grid.innerHTML = d.pillars.map(item => `<div class="card"><h3>${item.h}</h3><p>${item.p}</p></div>`).join('');
+
+  // Figures captions
+  d.figs.forEach((f, idx) => {
+    document.getElementById(`fig${idx+1}-title`).textContent = f.t;
+    document.getElementById(`fig${idx+1}-cap`).textContent = f.c;
+  });
+
+  // Simulator
+  document.getElementById('sim-title').textContent = d.sim.title;
+  document.getElementById('sim-desc').textContent = d.sim.desc;
+  document.getElementById('sbtn-clear').textContent = d.sim.btns[0];
+  document.getElementById('sbtn-cloud').textContent = d.sim.btns[1];
+  document.getElementById('sbtn-jam').textContent = d.sim.btns[2];
+  setSim(currentSim);
+
+  // Table
+  document.getElementById('tbl-title').textContent = d.tblTitle;
+  const tbl = document.getElementById('comp-table');
+  const thead = `<tr>${d.tblHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+  const tbody = d.tblRows.map(r => `<tr>${r.map((c, i) => `<td>${i===0 ? '<strong>'+c+'</strong>' : c}</td>`).join('')}</tr>`).join('');
+  tbl.innerHTML = thead + tbody;
+}
+
+function openTab(tabId) {
+  ['tab1', 'tab2', 'tab3'].forEach(t => {
+    document.getElementById(t).classList.toggle('active', t === tabId);
+    document.getElementById(t + '-btn').classList.toggle('active', t === tabId);
+  });
+}
+
+function setSim(mode) {
+  currentSim = mode;
+  ['clear', 'cloud', 'jam'].forEach(m => {
+    document.getElementById('sbtn-' + m).classList.toggle('active', m === mode);
+  });
+  document.getElementById('sim-output').textContent = data[currentLang].sim.states[mode];
+}
+
+setLang('ar');
+</script>
+</body>
+</html>
